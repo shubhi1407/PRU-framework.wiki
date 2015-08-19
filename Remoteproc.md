@@ -1,6 +1,6 @@
 ### **Continued from previous post**
 
-This project built on top of the existing pruss_remoteproc driver, extending it further. The remoteproc framework by linux provides a general implementation for primarily these 4 components:
+This project is built on top of the existing pruss_remoteproc driver, extending it further. The remoteproc framework by linux provides a general implementation for primarily these 4 components:
 
 1. Power up remoteprocessor
 2. Boot processor with firmware image (only elf format is supported as of now)
