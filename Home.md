@@ -1,6 +1,6 @@
-Welcome to the PRU-framework wiki!
+**Welcome to the PRU-framework wiki!**
 
-Understanding vrings for PRU
+### **Understanding vrings for PRU**
 
 The PRU subsystem comprises of 2 32bit RISC processors running at 200MHz. This allows us to run programs independent of the main ARM core. However all AMP configurations require some mechanism for inter processor communication. Most interactions can be broadly classified into categories :-
 
