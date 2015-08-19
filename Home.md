@@ -1,11 +1,11 @@
 **Welcome to the PRU-framework wiki!**
 
 ### **Understanding vrings for PRU**
-<p style='text-align: center;'>
+
 The PRU subsystem comprises of 2 32bit RISC processors running at 200MHz. This allows us to run programs independent of the main ARM core. However all AMP configurations require some mechanism for inter processor communication. Most interactions can be broadly classified into categories :-
 
 * Instructions or commands which range from single to couple of bytes. Such instructions are designed by the programmer to instruct the other processor ( We are not referring to processor instruction set here ). Example : Sending flags to start capture, wait for some task completion, mark process as running, end capture or simply small data packets lets say direction and step values for a stepper motor in a 3D printer making use of PRU. Such data transfer is possible through
-</p>
+
 a. Directly writing to shared memory address spaces ( DDR, PRU DRAMs, PRU SRAM )
 
 b. Make use of [prussdrv](https://github.com/beagleboard/am335x_pru_package/blob/master/pru_sw/app_loader/interface/prussdrv.c) library which is linux UIO driver ( userspace driver framework for generic memory mapped devices ).
