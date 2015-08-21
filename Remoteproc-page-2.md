@@ -44,4 +44,9 @@ struct vring_used_elem ring[];
 ```
 This is similar to the available ring.
 
-We do not need to handle used and available vrings. However it is always good to know what things are like under the hood. This brings us back to where we left virtqueue. Now that we have both vrings and virtqueues, the only element missing is the link which ties them together and gives us the complete implementation i.e exported functions which module authors can use. All that goes inside this [virtio_ring](https://github.com/beagleboard/linux/blob/3.14/drivers/virtio/virtio_ring.c)
+We do not need to handle used and available vrings. However it is always good to know what things are like under the hood. This brings us back to where we left virtqueue. Now that we have both vrings and virtqueues, the only element missing is the link which ties them together and gives us the complete implementation i.e exported functions which module authors can use. All that goes inside this [virtio_ring.c](https://github.com/beagleboard/linux/blob/3.14/drivers/virtio/virtio_ring.c).
+
+virtio_ring driver documents all functions exported for use. Some essential ones are:
+* virtqueue_get_buf - get the next used buffer
+* virtqueue_add_inbuf - expose input buffers to other end
+* virtqueue_get_vring_size - return the size of the virtqueue's vring
