@@ -1,4 +1,4 @@
-# Continued from previous post
+#### **Continued from previous post**
 
 Each vdev will have two vrings i.e RX and TX. Each buffer of vring has a fixed size of 512 bytes. So the size of each vring is (number of buffers specified in rsc table) x 512. Both vrings (rx and tx) should have same number of buffers. This should be in power of 2 ( makes it easier to implement circular queue ).
 
