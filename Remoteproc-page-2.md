@@ -44,4 +44,4 @@ struct vring_used_elem ring[];
 ```
 This is similar to the available ring.
 
-We do not need to handle used and available vrings. However it is always good to know what things are like under the hood. This brings us back to where we left virtqueue. Now that we have both, the only element missing is the link which ties them together which gives us the complete implementation i.e exported functions which module authors can use.
+We do not need to handle used and available vrings. However it is always good to know what things are like under the hood. This brings us back to where we left virtqueue. Now that we have both vrings and virtqueues, the only element missing is the link which ties them together and gives us the complete implementation i.e exported functions which module authors can use.
