@@ -51,3 +51,24 @@ virtio_ring driver documents all functions exported for use. Some essential ones
 * virtqueue_add_inbuf - expose input buffers to other end
 * virtqueue_kick - update after add_buf
 * virtqueue_get_vring_size - return the size of the virtqueue's vring
+
+You can find these functions being used in the remoteproce core driver as well as pruss_remoteproc and get a better understanding.
+
+A typical vring implementation to communicate between two devices would follow this pattern:  
+**Sender's end**
+```
+Loop while ( vring_desc available )  
+{  da = vring_desc.da;  
+   *da = data;  
+}  
+vring_desc.next = ~ATTACHED_TO_NEXT;  
+kick(vring);  
+```
+**Receiver's end**
+```
+Loop while (vring_desc.ext & ATTACHED_TO_NEXT)  
+{ data = virtqueue_get_buf(vq);  
+  vring_add_inbuf(vq);  
+}  
+```
+
