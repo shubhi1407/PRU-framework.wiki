@@ -17,5 +17,5 @@ Thus, the remoteproc driver, prior to booting the PRU, looks for its resource ta
 
 [This](https://github.com/shubhi1407/PRU-framework/blob/master/firmware/src/resource_table_1.h#L63-L99) is how a resource table with vdev along with its vrings is declared. It is necessary to go through the components of each struct in the resource table to get a clear understanding. One can notice that almost entire declaration of vdevs and vrings is definitive and it is unlikely to change to change for different projects. This is so because the kernel driver is responsible to register and configure our vdev (and vrings ) once it is found in the resource table. The only parameter decided by the user in the resource table is the number of buffers in each vring.
 
-Once configured and allocated, fields which will be required bu the PRU such as da of vring, notify_id are published to the resource table.
+Once configured and allocated, fields which will be required by the PRU such as da of vring, notify_id are published to the resource table.  
 **NOTE** : The device table resides in the PRU DRAM. This location can be found in the [linker file](https://github.com/shubhi1407/PRU-framework/blob/master/firmware/src/am335x_pru.cmd) (*.cmd) which specifies where each section of elf resides inside PRU memory.
