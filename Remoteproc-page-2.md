@@ -49,4 +49,5 @@ We do not need to handle used and available vrings. However it is always good to
 virtio_ring driver documents all functions exported for use. Some essential ones are:
 * virtqueue_get_buf - get the next used buffer
 * virtqueue_add_inbuf - expose input buffers to other end
+* virtqueue_kick - update after add_buf
 * virtqueue_get_vring_size - return the size of the virtqueue's vring
