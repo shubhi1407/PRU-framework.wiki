@@ -3,4 +3,14 @@
 Each vdev will have two vrings i.e RX and TX. Each buffer of vring has a fixed size of 512 bytes. So the size of each vring is (number of buffers specified in rsc table) x 512. Both vrings (rx and tx) should have same number of buffers. This should be in power of 2 ( makes it easier to implement circular queue ).
 
 Earlier we had said that vrings are an implementation of virtqueue. Let us see how this takes place.  
-The actual buffers which carry data are a part of virtqueue. After a vdev is registered by remoteproc core driver, it is passed to [this](https://github.com/beagleboard/linux/blob/3.14/drivers/rpmsg/virtio_rpmsg_bus.c#L1037-Lundefined) probe function of virtio_rpmsg_bus which allocates memory for virtqueue buffers and adds kick callbacks (called after a vring is kicked).
+The actual buffers which carry data are a part of virtqueue. After a vdev is registered by remoteproc core driver, it is passed to [this](https://github.com/beagleboard/linux/blob/3.14/drivers/rpmsg/virtio_rpmsg_bus.c#L1037-Lundefined) probe function of virtio_rpmsg_bus which allocates memory for virtqueue buffers and adds kick callbacks (called after a vring is kicked). Keep this aside for a moment.
+
+The [vring](http://lxr.free-electrons.com/source/include/uapi/linux/virtio_ring.h#L94) is composed of three parts:
+* A descriptor array : 
+```struct vring_desc
+{
+__u64 addr;
+__u32 len;
+__u16 flags;
+__u16 next;```
+};
