@@ -16,3 +16,14 @@ __u16 flags;
 __u16 next;    
 };  
 ```
+Each descriptor has the physical address of the buffer, its length, flags to mark as Readable/Writable, next is used for chaining.
+* Available ring  
+```
+struct vring_avail  
+{  
+__u16 flags;  
+__u16 idx;  
+__u16 ring[NUM];  
+};  
+```
+Flags for suppressing interrupts, a free running index and array of indices into the descriptor table.
