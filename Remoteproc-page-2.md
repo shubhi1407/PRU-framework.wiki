@@ -72,3 +72,4 @@ Loop while (vring_desc.ext & ATTACHED_TO_NEXT)
 }  
 ```
 
+Hope this documentation was able to shed some light on vrings for PRU and in general. Kindly correct me if I might have interpreted something incorrectly.
