@@ -26,4 +26,19 @@ __u16 idx;
 __u16 ring[NUM];  
 };  
 ```
-Flags for suppressing interrupts, a free running index and array of indices into the descriptor table.
+Flags for suppressing interrupts, a free running index and array of indices into the descriptor table. This gives us all buffers in the descriptor table which are currently available.
+* Used ring  
+```
+struct vring_used_elem  
+{  
+__u32 id;  
+__u32 len;  
+};  
+  
+struct vring_used  
+{  
+__u16 flags;  
+__u16 idx;  
+struct vring_used_elem ring[];  
+};  
+```
